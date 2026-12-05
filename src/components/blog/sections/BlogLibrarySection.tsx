@@ -117,7 +117,7 @@ function BlogCard({ post }: { post: BlogPost }) {
         className="block overflow-hidden bg-[#EEF2EB]"
       >
         <img
-          src={getBlogImage(post.slug)}
+          src={post.featuredImage ?? getBlogImage(post.slug)}
           alt=""
           loading="lazy"
           decoding="async"

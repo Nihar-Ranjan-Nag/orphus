@@ -45,6 +45,22 @@ function articleImage(slug: string) {
   return blogImages[slug] ?? "/images/entity.jpg";
 }
 
+function linkedParagraph(text: string, links: { text: string; href: string }[] = []) {
+  const segments: (string | JSX.Element)[] = [];
+  let offset = 0;
+  while (offset < text.length) {
+    const next = links.map(link => ({ ...link, index: text.indexOf(link.text, offset) }))
+      .filter(link => link.text && link.index >= 0).sort((a, b) => a.index - b.index)[0];
+    if (!next) break;
+    const external = next.href.startsWith("https://");
+    segments.push(text.slice(offset, next.index), <a key={next.index} href={next.href}
+      target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}
+      className="text-[#0B5345] underline">{next.text}</a>);
+    offset = next.index + next.text.length;
+  }
+  return [...segments, text.slice(offset)];
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams();
   const post = slug ? getPostBySlug(slug) : undefined;
@@ -73,7 +89,7 @@ export default function BlogPostPage() {
     const url = `https://orpheusfinancial.co/blog/${post.slug}`;
     const title = post.seoTitle || `${post.title} | Orpheus Financial`;
     const description = post.seoDescription || post.excerpt;
-    const image = `https://orpheusfinancial.co${articleImage(post.slug)}`;
+    const image = `https://orpheusfinancial.co${post.featuredImage ?? articleImage(post.slug)}`;
     const oldTitle = document.title;
     const undo: Array<() => void> = [];
 
@@ -105,6 +121,17 @@ export default function BlogPostPage() {
     updateMeta("name", "twitter:title", title);
     updateMeta("name", "twitter:description", description);
     updateMeta("name", "twitter:image", image);
+
+    if (post.articleSchema) {
+      updateMeta("name", "twitter:card", "summary_large_image");
+      updateMeta("property", "article:published_time", post.publishedAt!);
+      updateMeta("property", "article:author", post.author.name);
+      const schema = document.createElement("script");
+      schema.type = "application/ld+json";
+      schema.textContent = JSON.stringify(post.articleSchema);
+      document.head.appendChild(schema);
+      undo.push(() => schema.remove());
+    }
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const createdCanonical = !canonical;
@@ -190,6 +217,7 @@ export default function BlogPostPage() {
 
   if (!post) return <NotFound />;
 
+  const intro = post.shortAnswerByline ? post.intro?.slice(1) : post.intro;
   const isGovernance = post.slug === "corporate-structuring-and-governance";
   const isFunding = post.slug === "mena-startup-funding-october-2026";
 
@@ -237,17 +265,18 @@ export default function BlogPostPage() {
                   ) : (
                     <UserRound size={16} className="text-[#A48645]" />
                   )}
-                  {post.author.name}
+                  {post.authorUrl ? <span>By <a href={post.authorUrl} className="underline">{post.author.name}</a>, {post.author.role}, Orpheus Financial</span> : post.author.name}
                 </span>
                 <span className="inline-flex items-center gap-1.5"><CalendarDays size={15} /> {post.date}</span>
                 {post.readTime && (
                   <span className="inline-flex items-center gap-1.5"><Clock3 size={15} /> {post.readTime}</span>
                 )}
               </div>
+              {post.shortAnswerByline && <p className="mt-4 text-[17px] leading-7">{post.intro?.[0]}</p>}
             </div>
             <div className="min-w-0 overflow-hidden rounded-2xl border border-[#DCE6DC] bg-[#071C18] shadow-[0_10px_28px_rgba(8,45,37,.09)]">
               <SmartImage
-                src={articleImage(post.slug)}
+                src={post.featuredImage ?? articleImage(post.slug)}
                 alt={post.title}
                 className={`h-[225px] w-full sm:h-[285px] lg:h-[300px] ${isFunding ? "bg-[#0B0B0B] object-contain" : "object-cover"}`}
               />
@@ -292,13 +321,13 @@ export default function BlogPostPage() {
       <div className="mx-auto w-full max-w-[1200px] px-5 pb-12 pt-6 sm:px-8 lg:px-10">
         <article className="min-w-0 overflow-hidden rounded-2xl border border-[#E0E8DD] bg-white shadow-[0_8px_30px_rgba(8,45,37,.035)]">
           <div className="px-4 py-6 sm:px-8 sm:py-8 lg:px-11">
-            {post.intro && post.intro.length > 0 && (
+            {intro && intro.length > 0 && (
               <div className="mb-8 rounded-xl border border-[#E1E8DD] border-l-[4px] border-l-[#C6A357] bg-[#F7F9F5] px-5 py-5 sm:px-7">
-                <h2 className="mb-3 inline-flex items-center gap-2 text-[18px] font-bold text-[#0B5345]">
+                {!post.shortAnswerByline && <h2 className="mb-3 inline-flex items-center gap-2 text-[18px] font-bold text-[#0B5345]">
                   <BookOpen size={20} aria-hidden="true" /> Introduction
-                </h2>
+                </h2>}
                 <div className="space-y-3">
-                  {post.intro.map((paragraph, i) => (
+                  {intro.map((paragraph, i) => (
                     <p key={i} className="whitespace-pre-line break-words text-[17px] leading-[1.85] text-[#52665A] sm:text-[18px]">
                       {paragraph}
                     </p>
@@ -356,9 +385,9 @@ export default function BlogPostPage() {
                     <div className="space-y-4">
                       {section.paragraphs.map((paragraph, paragraphIndex) => (
                         <div key={paragraphIndex} className="min-w-0">
-                          <p className="whitespace-pre-line break-words text-[17px] leading-[1.9] text-[#52665B] sm:text-[18px]">
-                            {paragraph}
-                          </p>
+                          {paragraph && <p className="whitespace-pre-line break-words text-[17px] leading-[1.9] text-[#52665B] sm:text-[18px]">
+                            {section.italicParagraphs?.includes(paragraphIndex) ? <em>{linkedParagraph(paragraph, section.links)}</em> : linkedParagraph(paragraph, section.links)}
+                          </p>}
 
                           {section.tables
                             ?.filter((table) => table.afterParagraph === paragraphIndex)

@@ -12,6 +12,14 @@ if (!rootElement) {
   );
 }
 
+// Restore the app's base tags before the router takes ownership of page metadata.
+const baseHead = document.querySelector<HTMLTemplateElement>("#adfw-base-head");
+if (baseHead) {
+  document.head.querySelectorAll("[data-adfw-head]").forEach((tag) => tag.remove());
+  document.head.append(baseHead.content);
+  baseHead.remove();
+}
+
 createRoot(rootElement).render(
   <App />
 );

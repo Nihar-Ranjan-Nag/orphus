@@ -60,7 +60,7 @@ for (const article of articles) {
   })) add("meta", { name, content });
   for (const [property, content] of Object.entries({
     "og:type": "article", "og:title": article.seoTitle, "og:description": (article.seoDescription ?? article.excerpt),
-    "og:url": url, "og:image": image, "article:published_time": "2026-12-03", "article:author": "Rachit Yadav"
+    "og:url": url, "og:image": image, "article:published_time": article.publishedAt, "article:author": "Rachit Yadav"
   })) add("meta", { property, content });
   add("script", { type: "application/ld+json" }, JSON.stringify(article.articleSchema).replaceAll("<", "\\u003c"));
   document.getElementById("root").innerHTML = article.renderedPage;

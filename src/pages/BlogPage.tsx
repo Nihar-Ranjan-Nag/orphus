@@ -13,11 +13,12 @@ export default function BlogPage() {
     >
       <BlogHeroSection />
 
+      {/* Latest articles sit first so new posts are visible straight away. */}
+      <BlogLibrarySection />
+
       <AnnouncementsSection />
 
       <UAELawSection />
-
-      <BlogLibrarySection />
 
       {/* Corporate Structure & Governance */}
       <GovernanceStructureSection />

@@ -17,9 +17,9 @@ const urls = [
   ...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)
 ].map(match => match[1].trim());
 
-if (urls.length !== 46 || new Set(urls).size !== urls.length) {
+if (urls.length !== 50 || new Set(urls).size !== urls.length) {
   throw new Error(
-    `Expected 46 unique sitemap URLs, found ${urls.length}`
+    `Expected 50 unique sitemap URLs, found ${urls.length}`
   );
 }
 

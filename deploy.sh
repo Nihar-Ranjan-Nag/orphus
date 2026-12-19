@@ -104,7 +104,7 @@ urls = [
     if e.tag.endswith("loc") and e.text
 ]
 
-assert len(urls) == 46, f"Expected 46 URLs, got {len(urls)}"
+assert len(urls) == 50, f"Expected 50 URLs, got {len(urls)}"
 
 blog = (root / "blog.html").read_text()
 article = (

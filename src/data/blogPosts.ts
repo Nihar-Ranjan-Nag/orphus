@@ -1,13 +1,19 @@
+import { uaeBankingPosts } from "./uaeBankingPosts";
+
 export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
   category: string;
   date: string;
+  /** Shown in the byline as "Last updated <date>"; keep in sync with dateModified. */
+  lastUpdated?: string;
   readTime: string;
   author: { name: string; role: string; initials: string };
   featuredImage?: string;
   shortAnswerByline?: boolean;
+  /** How many intro paragraphs sit directly under the byline (default 1). */
+  bylineIntroCount?: number;
   authorUrl?: string;
   articleSchema?: Record<string, unknown>;
   publishedAt?: string;
@@ -25,6 +31,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+...uaeBankingPosts,
 {
   "slug": "adgm-spv-holding-company-or-fund-vehicle",
   "title": "Setting up in ADGM after ADFW: SPV, holding company or fund vehicle?",

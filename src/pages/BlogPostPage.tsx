@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -59,6 +59,14 @@ function linkedParagraph(text: string, links: { text: string; href: string }[] =
     offset = next.index + next.text.length;
   }
   return [...segments, text.slice(offset)];
+}
+
+/** Paragraph text with links plus **bold** runs (used for lead-ins and FAQ questions). */
+function richParagraph(text: string, links: { text: string; href: string }[] = []) {
+  if (!text.includes("**")) return linkedParagraph(text, links);
+  return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
+    i % 2 ? <strong key={i} className="font-semibold text-[#173C31]">{linkedParagraph(part, links)}</strong>
+      : <Fragment key={i}>{linkedParagraph(part, links)}</Fragment>);
 }
 
 export default function BlogPostPage() {
@@ -217,7 +225,9 @@ export default function BlogPostPage() {
 
   if (!post) return <NotFound />;
 
-  const intro = post.shortAnswerByline ? post.intro?.slice(1) : post.intro;
+  const bylineCount = post.shortAnswerByline ? post.bylineIntroCount ?? 1 : 0;
+  const bylineIntro = post.intro?.slice(0, bylineCount) ?? [];
+  const intro = post.intro?.slice(bylineCount);
   const isGovernance = post.slug === "corporate-structuring-and-governance";
   const isFunding = post.slug === "mena-startup-funding-october-2026";
 
@@ -267,12 +277,14 @@ export default function BlogPostPage() {
                   )}
                   {post.authorUrl ? <span>By <a href={post.authorUrl} className="underline">{post.author.name}</a>, {post.author.role}, Orpheus Financial</span> : post.author.name}
                 </span>
-                <span className="inline-flex items-center gap-1.5"><CalendarDays size={15} /> {post.date}</span>
+                <span className="inline-flex items-center gap-1.5"><CalendarDays size={15} /> {post.lastUpdated ? `Last updated ${post.lastUpdated}` : post.date}</span>
                 {post.readTime && (
                   <span className="inline-flex items-center gap-1.5"><Clock3 size={15} /> {post.readTime}</span>
                 )}
               </div>
-              {post.shortAnswerByline && <p className="mt-4 text-[17px] leading-7">{post.intro?.[0]}</p>}
+              {bylineIntro.map((paragraph, i) => (
+                <p key={i} className="mt-4 text-[17px] leading-7">{richParagraph(paragraph)}</p>
+              ))}
             </div>
             <div className="min-w-0 overflow-hidden rounded-2xl border border-[#DCE6DC] bg-[#071C18] shadow-[0_10px_28px_rgba(8,45,37,.09)]">
               <SmartImage
@@ -329,7 +341,7 @@ export default function BlogPostPage() {
                 <div className="space-y-3">
                   {intro.map((paragraph, i) => (
                     <p key={i} className="whitespace-pre-line break-words text-[17px] leading-[1.85] text-[#52665A] sm:text-[18px]">
-                      {paragraph}
+                      {richParagraph(paragraph)}
                     </p>
                   ))}
                 </div>
@@ -386,7 +398,7 @@ export default function BlogPostPage() {
                       {section.paragraphs.map((paragraph, paragraphIndex) => (
                         <div key={paragraphIndex} className="min-w-0">
                           {paragraph && <p className="whitespace-pre-line break-words text-[17px] leading-[1.9] text-[#52665B] sm:text-[18px]">
-                            {section.italicParagraphs?.includes(paragraphIndex) ? <em>{linkedParagraph(paragraph, section.links)}</em> : linkedParagraph(paragraph, section.links)}
+                            {section.italicParagraphs?.includes(paragraphIndex) ? <em>{richParagraph(paragraph, section.links)}</em> : richParagraph(paragraph, section.links)}
                           </p>}
 
                           {section.tables
@@ -399,7 +411,7 @@ export default function BlogPostPage() {
                                   tabIndex={0}
                                   className="max-w-full overflow-x-auto rounded-xl border border-[#DCE5DA]"
                                 >
-                                  <table className="w-full min-w-[390px] border-collapse text-left text-[14px] sm:text-[15px]">
+                                  <table className={`w-full ${table.headers.length > 3 ? "min-w-[680px]" : "min-w-[520px]"} border-collapse text-left text-[14px] sm:text-[15px]`}>
                                     <thead className="bg-[#0B5345] text-white">
                                       <tr>
                                         {table.headers.map((header, i) => (

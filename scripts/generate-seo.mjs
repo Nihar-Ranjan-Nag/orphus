@@ -89,8 +89,8 @@ const pages = new Map(Object.entries(staticPages));
 
 for (const post of blogPosts) {
   pages.set(`/blog/${post.slug}`, {
-    title: `${post.title} | Orpheus Financial`,
-    description: post.excerpt,
+    title: post.seoTitle || `${post.title} | Orpheus Financial`,
+    description: post.seoDescription || post.excerpt,
     type: "article",
   });
 }
@@ -239,7 +239,42 @@ function buildStructuredData(route) {
         published.toISOString().slice(0, 10);
     }
 
-    nodes.push(article);
+    if (post.publishedAt) {
+      article.datePublished = post.publishedAt;
+    }
+
+    if (post.featuredImage) {
+      article.image = new URL(post.featuredImage, BASE).href;
+    }
+
+    if (post.authorUrl) {
+      article.author.url = new URL(post.authorUrl, BASE).href;
+    }
+
+    const supplied = post.articleSchema;
+
+    const suppliedNodes = Array.isArray(supplied?.["@graph"])
+      ? supplied["@graph"]
+      : supplied ? [supplied] : [];
+
+    const suppliedArticle = suppliedNodes.find(node =>
+      ["Article", "BlogPosting", "NewsArticle"].includes(node["@type"])
+    );
+
+    nodes.push(suppliedArticle
+      ? { ...article, ...suppliedArticle }
+      : article
+    );
+
+    for (const node of suppliedNodes) {
+      if (
+        node["@type"] === "FAQPage" &&
+        Array.isArray(node.mainEntity) &&
+        node.mainEntity.length > 0
+      ) {
+        nodes.push(node);
+      }
+    }
   }
 
   const service = capability || serviceBucket;

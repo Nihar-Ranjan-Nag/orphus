@@ -190,4 +190,22 @@
   <url>
     <loc>https://orpheusfinancial.co/services/private-wealth</loc>
   </url>
+
+  <url>
+    <loc>https://orpheusfinancial.co/blog/abu-dhabi-property-adgm-spv</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://orpheusfinancial.co/blog/adgm-spv-holding-company-or-fund-vehicle</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://orpheusfinancial.co/blog/difc-vs-adgm-2026</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

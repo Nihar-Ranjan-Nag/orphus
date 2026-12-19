@@ -6,6 +6,10 @@ export interface BlogPost {
   date: string;
   readTime: string;
   author: { name: string; role: string; initials: string };
+  featuredImage?: string;
+  shortAnswerByline?: boolean;
+  authorUrl?: string;
+  articleSchema?: Record<string, unknown>;
   publishedAt?: string;
   seoTitle?: string;
   seoDescription?: string;
@@ -13,12 +17,681 @@ export interface BlogPost {
   body: {
     heading: string;
     paragraphs: string[];
+    links?: { text: string; href: string }[];
+    italicParagraphs?: number[];
     figures?: { afterParagraph: number; src: string; alt: string; caption?: string }[];
     tables?: { afterParagraph: number; caption?: string; headers: string[]; rows: string[][] }[];
   }[];
 }
 
 export const blogPosts: BlogPost[] = [
+{
+  "slug": "adgm-spv-holding-company-or-fund-vehicle",
+  "title": "Setting up in ADGM after ADFW: SPV, holding company or fund vehicle?",
+  "excerpt": "Setting up in ADGM after Abu Dhabi Finance Week? How to choose between an SPV, a private company and a fund vehicle, with 2026 fees and tax routes.",
+  "category": "Insights",
+  "date": "3 December 2026",
+  "readTime": "5 min read",
+  "author": {
+    "name": "Rachit Yadav",
+    "role": "Founder and CEO",
+    "initials": "RY"
+  },
+  "authorUrl": "https://ae.linkedin.com/in/rachit-yadav-96a3951b9",
+  "publishedAt": "2026-12-03",
+  "seoTitle": "ADGM SPV, Holding Company or Fund? How to Choose (2026)",
+  "featuredImage": "/images/blog/adgm-spv-holding-company-or-fund-vehicle.jpg",
+  "shortAnswerByline": true,
+  "intro": [
+    "Short answer: Use an ADGM SPV if you only need to hold shares, property or other assets and keep them ring-fenced. Use an ADGM private company if the entity will trade, hire staff or sponsor visas. Use a fund vehicle only if you are pooling third-party capital. At Orpheus Financial we start with what the entity has to do, then choose the vehicle. Not the other way round.",
+    "Abu Dhabi Finance Week runs from 7 to 10 December 2026 on Al Maryah Island, hosted by ADGM. It is also when many founders, family offices and fund managers start asking the same question: should we set up in ADGM, and as what? Here is how we answer it."
+  ],
+  "body": [
+    {
+      "heading": "What is an ADGM SPV, and when is it the right choice?",
+      "paragraphs": [
+        "An ADGM Special Purpose Vehicle is a passive holding company. Its job is to hold assets and liabilities in one ring-fenced box, separate from the rest of a group. It cannot run an operating business or employ staff.",
+        "It is the right choice when you want to:",
+        "• Hold shares in operating companies in the UAE or abroad\n• Hold real estate, intellectual property or an investment portfolio\n• Ring-fence a financing, a joint venture or a single asset\n• Sit at the top of a family or founder structure for succession planning",
+        "ADGM publishes its SPV fees in US dollars. Name reservation is USD 200, registration is USD 700 and the commercial licence is USD 1,000, so about USD 1,900 in registry fees before any service provider costs. Each non-exempt SPV must appoint an ADGM-registered Corporate Service Provider (CSP). At least one authorised signatory must be a UAE or GCC national or hold a UAE residence visa, and some CSPs can provide one.",
+        "ADGM has also widened who can use the regime. Until September 2026, applicants had to show a connection to ADGM, the UAE or the GCC. That requirement has been removed, and the Registration Authority now looks at why the vehicle exists, what it will hold and who ultimately owns it. A clear, honest purpose statement now matters more than where the shareholders live."
+      ]
+    },
+    {
+      "heading": "When do you need an ADGM private company instead?",
+      "paragraphs": [
+        "Set up a standard private company limited by shares when the entity will actually operate. That means it will sign client contracts, hold an office lease, employ people or sponsor residence visas. An SPV cannot do these things. Trying to stretch one into an operating business is a common mistake, and it usually comes back at the bank or at licence renewal.",
+        "A common pattern is to use both: an ADGM SPV as the holding company, with one or more operating companies underneath it in ADGM, mainland UAE or abroad."
+      ]
+    },
+    {
+      "heading": "When does a fund vehicle make sense?",
+      "paragraphs": [
+        "Only when you are managing other people's money. If you are raising capital from outside investors, you are in regulated territory with the Financial Services Regulatory Authority (FSRA), not just the Registration Authority.",
+        "The FSRA's updated fund manager rules took effect on 16 September 2026. It added new specialised manager categories and tightened the rules for foreign fund managers, who must now appoint an ADGM-based fund administrator and an ADGM-licensed CSP. Existing foreign fund managers and venture capital fund managers have until 31 March 2027 to move to the new requirements. If you are deciding between a fund and a co-investment SPV, take advice before ADFW announcements push you into a structure."
+      ]
+    },
+    {
+      "heading": "How is an ADGM SPV taxed?",
+      "paragraphs": [
+        "ADGM entities are Free Zone Persons for UAE corporate tax. An SPV can follow one of three routes:",
+        "1. Qualifying Free Zone Person: 0% on qualifying income and 9% on the rest. Holding shares is a qualifying activity, but only with adequate substance, transfer pricing compliance and audited financial statements.\n2. Tax group: an SPV that is not a Qualifying Free Zone Person can join a UAE tax group and file one return with its group.\n3. Small Business Relief: SPVs that are not Qualifying Free Zone Persons and have revenue up to AED 3 million can elect to be treated as having no taxable income, for tax periods ending on or before 31 December 2029.",
+        "The right route depends on what the SPV earns and who it transacts with. Holding shares and holding property are treated very differently, which we cover in our guide to holding Abu Dhabi property through an ADGM SPV."
+      ],
+      "links": [
+        {
+          "text": "holding Abu Dhabi property through an ADGM SPV",
+          "href": "/blog/abu-dhabi-property-adgm-spv"
+        }
+      ]
+    },
+    {
+      "heading": "Quick comparison",
+      "paragraphs": [
+        ""
+      ],
+      "tables": [
+        {
+          "afterParagraph": 0,
+          "headers": [
+            "",
+            "ADGM SPV",
+            "ADGM private company",
+            "ADGM fund vehicle"
+          ],
+          "rows": [
+            [
+              "Main use",
+              "Holding and ring-fencing assets",
+              "Running a business",
+              "Pooling investor capital"
+            ],
+            [
+              "Staff and visas",
+              "Not allowed",
+              "Allowed",
+              "Through the manager"
+            ],
+            [
+              "Office",
+              "Through the CSP",
+              "Office lease, depending on licence",
+              "Through the manager"
+            ],
+            [
+              "Regulator",
+              "Registration Authority",
+              "Registration Authority",
+              "FSRA"
+            ],
+            [
+              "Set-up cost",
+              "About USD 1,900 in ADGM fees",
+              "Higher, depends on licence and office",
+              "Highest, depends on fund type"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Three questions to answer before you incorporate",
+      "paragraphs": [
+        "1. What will this entity hold or do in year one, and in year five? Build for where the structure is going, not just for day one.\n2. Where will it bank? Banks open accounts for structures they understand. Make the purpose and source of funds easy to follow.\n3. Who will run compliance? Accounts, audits, corporate tax filings and beneficial ownership updates do not stop after incorporation.",
+        "If you are attending ADFW and weighing up ADGM, Orpheus Financial can map the right vehicle for you, and handle the setup, banking and ongoing compliance. Request a private briefing.",
+        "This article is for general information only and is not legal, tax or investment advice. Rules change, so please speak to a qualified adviser about your circumstances."
+      ],
+      "links": [
+        {
+          "text": "Request a private briefing",
+          "href": "/contact"
+        }
+      ],
+      "italicParagraphs": [
+        2
+      ]
+    },
+    {
+      "heading": "Sources",
+      "paragraphs": [
+        "• ADGM: SPV setup and fees\n• ADGM: non-exempt SPV checklist, authorised signatory rules\n• Banks Legal: ADGM drops the SPV nexus test (24 September 2026)\n• Walkers via Legal 500: removal of the ADGM SPV nexus requirement (September 2026)\n• Clyde & Co: ADGM's new fund manager regime (October 2026)\n• Akin Gump: ADGM and DIFC funds framework changes\n• UAE Ministry of Finance: Small Business Relief extended to 2029\n• Khaleej Times: ADGM SPV tax routes (November 2026)\n• ADGM: ADFW 2026 programme"
+      ],
+      "links": [
+        {
+          "text": "ADGM: SPV setup and fees",
+          "href": "https://www.adgm.com/setting-up/spv/overview"
+        },
+        {
+          "text": "ADGM: non-exempt SPV checklist, authorised signatory rules",
+          "href": "https://assets.adgm.com/download/assets/Private+Company+Limited+by+Shares-Non-Exempt-SPV+20230509.pdf/8774338462b711ef86660e47fb5d40ab"
+        },
+        {
+          "text": "Banks Legal: ADGM drops the SPV nexus test (24 September 2026)",
+          "href": "https://www.bankslegal.com/adgm-simplifies-spv-applications-nexus-purpose-assets/"
+        },
+        {
+          "text": "Walkers via Legal 500: removal of the ADGM SPV nexus requirement (September 2026)",
+          "href": "https://www.legal500.com/intelligence/united-arab-emirates/corporate-commercial-law/how-the-removal-of-the-adgm-spvs-nexus-requirement-opens-new-market-opportunities"
+        },
+        {
+          "text": "Clyde & Co: ADGM's new fund manager regime (October 2026)",
+          "href": "https://www.clydeco.com/en/insights/2026/10/adgm-s-new-fund-manager-regime-finding-the-right-r"
+        },
+        {
+          "text": "Akin Gump: ADGM and DIFC funds framework changes",
+          "href": "https://www.akingump.com/print/v2/content/1135585/recent-changes-to-adgm-and-difc-funds-framework.pdf"
+        },
+        {
+          "text": "UAE Ministry of Finance: Small Business Relief extended to 2029",
+          "href": "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+        },
+        {
+          "text": "Khaleej Times: ADGM SPV tax routes (November 2026)",
+          "href": "https://www.khaleejtimes.com/kt-network/ms-advises-investors-to-settle-adgm-spv-structures-ahead-of-2026-tax-year-end"
+        },
+        {
+          "text": "ADGM: ADFW 2026 programme",
+          "href": "https://www.adgm.com/media/announcements/abu-dhabi-finance-week-2026-expands-global-reach-with-new-summits-and-strategic-partnerships"
+        }
+      ]
+    }
+  ],
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://orpheusfinancial.co/blog/adgm-spv-holding-company-or-fund-vehicle#article",
+        "headline": "Setting up in ADGM after ADFW: SPV, holding company or fund vehicle?",
+        "description": "Setting up in ADGM after Abu Dhabi Finance Week? How to choose between an SPV, a private company and a fund vehicle, with 2026 fees and tax routes.",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://orpheusfinancial.co/blog/adgm-spv-holding-company-or-fund-vehicle",
+        "author": {
+          "@type": "Person",
+          "name": "Rachit Yadav",
+          "jobTitle": "Founder and CEO",
+          "worksFor": {
+            "@id": "https://orpheusfinancial.co/#organization"
+          },
+          "sameAs": [
+            "https://ae.linkedin.com/in/rachit-yadav-96a3951b9"
+          ]
+        },
+        "publisher": {
+          "@id": "https://orpheusfinancial.co/#organization"
+        },
+        "image": "https://orpheusfinancial.co/images/blog/adgm-spv-holding-company-or-fund-vehicle.jpg"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://orpheusfinancial.co/#organization",
+        "name": "Orpheus Financial",
+        "url": "https://orpheusfinancial.co/",
+        "logo": "https://orpheusfinancial.co/og-image.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://orpheusfinancial.co/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://orpheusfinancial.co/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Setting up in ADGM after ADFW: SPV, holding company or fund vehicle?",
+            "item": "https://orpheusfinancial.co/blog/adgm-spv-holding-company-or-fund-vehicle"
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "slug": "difc-vs-adgm-2026",
+  "title": "DIFC vs ADGM in 2026: which one fits your structure?",
+  "excerpt": "Both DIFC and ADGM opened their holding company regimes in 2026. Compare rules, fees, courts and tax, and see which one fits your structure.",
+  "category": "Insights",
+  "date": "3 December 2026",
+  "readTime": "4 min read",
+  "author": {
+    "name": "Rachit Yadav",
+    "role": "Founder and CEO",
+    "initials": "RY"
+  },
+  "authorUrl": "https://ae.linkedin.com/in/rachit-yadav-96a3951b9",
+  "publishedAt": "2026-12-03",
+  "seoTitle": "DIFC vs ADGM in 2026: Which Fits Your Holding Structure?",
+  "featuredImage": "/images/blog/difc-vs-adgm-2026.jpg",
+  "shortAnswerByline": true,
+  "intro": [
+    "Short answer: In 2026, DIFC and ADGM are closer than they have ever been. Both have opened their holding company regimes to applicants anywhere in the world, and both require a licensed Corporate Service Provider. So choose on fit, not on rules. Lean DIFC if your business, bank and people are in Dubai. Lean ADGM if you are close to Abu Dhabi capital, funds or property. At Orpheus Financial, that one question settles most of these decisions."
+  ],
+  "body": [
+    {
+      "heading": "What changed in 2026?",
+      "paragraphs": [
+        "Two changes this year removed most of the old differences.",
+        "• DIFC, 24 July 2026: the amended Prescribed Company Regulations removed the qualifying requirements. Any person or company, resident anywhere in the world, can now set up a DIFC Prescribed Company. The licence is limited to holding company activity, and non-exempt companies must appoint a DFSA-licensed Corporate Service Provider. Existing Prescribed Companies have until 24 January 2027 to do so.\n• ADGM, September 2026: ADGM removed the nexus requirement for SPVs, which used to call for a link to the UAE or the GCC. The Registrar now focuses on the vehicle's purpose, governance and beneficial ownership. Non-exempt SPVs still need an ADGM-registered CSP.",
+        "The result: for a simple holding vehicle, either centre will usually accept you. The real question is which one serves the rest of your plan. If you are weighing up ADGM specifically, see our guide to choosing between an ADGM SPV, holding company or fund vehicle."
+      ],
+      "links": [
+        {
+          "text": "choosing between an ADGM SPV, holding company or fund vehicle",
+          "href": "/blog/adgm-spv-holding-company-or-fund-vehicle"
+        }
+      ]
+    },
+    {
+      "heading": "Side by side",
+      "paragraphs": [
+        "",
+        "Tax is not a reason to pick one over the other. Both are free zones, and the Qualifying Free Zone Person rules apply in the same way in each."
+      ],
+      "tables": [
+        {
+          "afterParagraph": 0,
+          "headers": [
+            "",
+            "DIFC",
+            "ADGM"
+          ],
+          "rows": [
+            [
+              "Location",
+              "Dubai",
+              "Abu Dhabi (Al Maryah and Al Reem Islands)"
+            ],
+            [
+              "Opened",
+              "2004",
+              "2015"
+            ],
+            [
+              "Financial regulator",
+              "Dubai Financial Services Authority (DFSA)",
+              "Financial Services Regulatory Authority (FSRA)"
+            ],
+            [
+              "Legal system",
+              "Its own laws, based on common law, with DIFC Courts",
+              "English common law applied directly, with ADGM Courts"
+            ],
+            [
+              "Holding vehicle",
+              "Prescribed Company",
+              "Special Purpose Vehicle"
+            ],
+            [
+              "Holding vehicle fees",
+              "About USD 1,100 to set up (USD 100 application, USD 1,000 licence), plus USD 750 if it processes personal data",
+              "About USD 1,900 to set up, data protection fee included"
+            ],
+            [
+              "Service provider",
+              "DFSA-licensed CSP, unless exempt",
+              "ADGM-registered CSP, unless exempt"
+            ],
+            [
+              "Corporate tax",
+              "Free Zone rules: 0% on qualifying income if conditions are met",
+              "The same Free Zone rules"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Three questions that decide it",
+      "paragraphs": [
+        "1. Where does the rest of your life happen? Your operating company, your bank relationship manager, your advisers and your home. If that is Dubai, a DIFC vehicle keeps everything in one place. If it is Abu Dhabi, choose ADGM.\n2. What will the vehicle hold? A Dubai property portfolio or Dubai operating companies often sit naturally under DIFC. Abu Dhabi property, or a structure that sits alongside Abu Dhabi funds and sovereign co-investors, often fits ADGM better.\n3. Where is the capital coming from? If you are raising from Abu Dhabi institutions or running a fund, ADGM's fund ecosystem and FSRA relationships count. Abu Dhabi Finance Week, hosted by ADGM from 7 to 10 December 2026, is a good reminder of how much capital meets there."
+      ]
+    },
+    {
+      "heading": "Our rule of thumb",
+      "paragraphs": [
+        "• Lean DIFC if you are Dubai-based, banking in Dubai and holding Dubai assets.\n• Lean ADGM if you are close to Abu Dhabi capital, managing a fund, or holding Abu Dhabi property.\n• Either works for a plain holding company over foreign subsidiaries. Choose on your bank's preference and on the service provider you trust to run compliance well."
+      ]
+    },
+    {
+      "heading": "Common questions",
+      "paragraphs": [
+        "Can a foreign founder set up a holding company in DIFC or ADGM without UAE residence? Yes. After the 2026 changes, both centres accept applicants from anywhere, as long as the purpose is clear and a licensed service provider is appointed. In ADGM, at least one authorised signatory must be a UAE or GCC national or hold a UAE residence visa, and some service providers can provide one.",
+        "Can a DIFC Prescribed Company or an ADGM SPV hire staff? No. Both are passive holding vehicles. If you need employees, an office or visas, you need an operating company as well.",
+        "What happens if an existing DIFC Prescribed Company does not appoint a CSP by 24 January 2027? It risks losing Prescribed Company status and being converted into an ordinary DIFC company, which brings office requirements, higher fees and fines.",
+        "Not sure which centre fits your structure? Orpheus Financial sets up and maintains holding structures in both. Request a private briefing.",
+        "This article is for general information only and is not legal, tax or investment advice. Rules change, so please speak to a qualified adviser about your circumstances."
+      ],
+      "links": [
+        {
+          "text": "Request a private briefing",
+          "href": "/contact"
+        }
+      ],
+      "italicParagraphs": [
+        4
+      ]
+    },
+    {
+      "heading": "Sources",
+      "paragraphs": [
+        "• Clyde & Co: DIFC amended Prescribed Company Regulations (August 2026)\n• Gibson Dunn: DIFC Prescribed Company vs ADGM SPV, fees and requirements (August 2026)\n• Banks Legal: ADGM drops the SPV nexus test (24 September 2026)\n• ADGM: SPV setup and fees\n• ADGM: non-exempt SPV checklist, authorised signatory rules\n• ADGM: jurisdiction across Al Maryah and Al Reem Islands\n• DIFC Courts: legal framework"
+      ],
+      "links": [
+        {
+          "text": "Clyde & Co: DIFC amended Prescribed Company Regulations (August 2026)",
+          "href": "https://www.clydeco.com/en/insights/2026/08/difc-enacts-amended-prescribed-company-regulations"
+        },
+        {
+          "text": "Gibson Dunn: DIFC Prescribed Company vs ADGM SPV, fees and requirements (August 2026)",
+          "href": "https://www.gibsondunn.com/difc-expands-prescribed-company-regime-how-it-compares-with-abu-dhabi-global-market-special-purpose-vehicle-regime/"
+        },
+        {
+          "text": "Banks Legal: ADGM drops the SPV nexus test (24 September 2026)",
+          "href": "https://www.bankslegal.com/adgm-simplifies-spv-applications-nexus-purpose-assets/"
+        },
+        {
+          "text": "ADGM: SPV setup and fees",
+          "href": "https://www.adgm.com/setting-up/spv/overview"
+        },
+        {
+          "text": "ADGM: non-exempt SPV checklist, authorised signatory rules",
+          "href": "https://assets.adgm.com/download/assets/Private+Company+Limited+by+Shares-Non-Exempt-SPV+20230509.pdf/8774338462b711ef86660e47fb5d40ab"
+        },
+        {
+          "text": "ADGM: jurisdiction across Al Maryah and Al Reem Islands",
+          "href": "https://www.adgm.com/about/overview"
+        },
+        {
+          "text": "DIFC Courts: legal framework",
+          "href": "https://www.difccourts.ae/about/legal-framework"
+        }
+      ]
+    }
+  ],
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://orpheusfinancial.co/blog/difc-vs-adgm-2026#article",
+        "headline": "DIFC vs ADGM in 2026: which one fits your structure?",
+        "description": "Both DIFC and ADGM opened their holding company regimes in 2026. Compare rules, fees, courts and tax, and see which one fits your structure.",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://orpheusfinancial.co/blog/difc-vs-adgm-2026",
+        "author": {
+          "@type": "Person",
+          "name": "Rachit Yadav",
+          "jobTitle": "Founder and CEO",
+          "worksFor": {
+            "@id": "https://orpheusfinancial.co/#organization"
+          },
+          "sameAs": [
+            "https://ae.linkedin.com/in/rachit-yadav-96a3951b9"
+          ]
+        },
+        "publisher": {
+          "@id": "https://orpheusfinancial.co/#organization"
+        },
+        "image": "https://orpheusfinancial.co/images/blog/difc-vs-adgm-2026.jpg"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://orpheusfinancial.co/#organization",
+        "name": "Orpheus Financial",
+        "url": "https://orpheusfinancial.co/",
+        "logo": "https://orpheusfinancial.co/og-image.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://orpheusfinancial.co/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://orpheusfinancial.co/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "DIFC vs ADGM in 2026: which one fits your structure?",
+            "item": "https://orpheusfinancial.co/blog/difc-vs-adgm-2026"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://orpheusfinancial.co/blog/difc-vs-adgm-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can a foreign founder set up a holding company in DIFC or ADGM without UAE residence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After the 2026 changes, both centres accept applicants from anywhere, as long as the purpose is clear and a licensed service provider is appointed. In ADGM, at least one authorised signatory must be a UAE or GCC national or hold a UAE residence visa, and some service providers can provide one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a DIFC Prescribed Company or an ADGM SPV hire staff?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both are passive holding vehicles. If you need employees, an office or visas, you need an operating company as well."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if an existing DIFC Prescribed Company does not appoint a CSP by 24 January 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It risks losing Prescribed Company status and being converted into an ordinary DIFC company, which brings office requirements, higher fees and fines."
+            }
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "slug": "abu-dhabi-property-adgm-spv",
+  "title": "Holding Abu Dhabi property through an ADGM SPV: what works and what to watch",
+  "excerpt": "Can a foreign-owned ADGM SPV own Abu Dhabi property? Ownership rules, how rental income is taxed, and when an SPV is worth it.",
+  "category": "Insights",
+  "date": "3 December 2026",
+  "readTime": "5 min read",
+  "author": {
+    "name": "Rachit Yadav",
+    "role": "Founder and CEO",
+    "initials": "RY"
+  },
+  "authorUrl": "https://ae.linkedin.com/in/rachit-yadav-96a3951b9",
+  "publishedAt": "2026-12-03",
+  "seoTitle": "Holding Abu Dhabi Property Through an ADGM SPV (2026 Guide)",
+  "featuredImage": "/images/blog/abu-dhabi-property-adgm-spv.jpg",
+  "shortAnswerByline": true,
+  "intro": [
+    "Short answer: Yes, foreign investors can hold Abu Dhabi property through an ADGM SPV, as long as the property is in one of Abu Dhabi's designated investment areas. An SPV gives you ring-fencing, simpler transfers and cleaner succession. But rental income from property is usually not qualifying income under UAE corporate tax. At Orpheus Financial we model the tax before recommending the structure, because holding property in your own name is sometimes the better answer.",
+    "Abu Dhabi property is firmly on the agenda this month. ADFW 2026 adds a dedicated Abu Dhabi Real Estate Summit to its programme, and more international buyers are asking how to hold assets in the capital. Here is what works."
+  ],
+  "body": [
+    {
+      "heading": "Can a foreign-owned company own property in Abu Dhabi?",
+      "paragraphs": [
+        "Yes, within investment areas. Since 16 April 2019, Abu Dhabi Law No. 13 of 2019 has allowed foreign individuals, and companies wholly or partly owned by them, to own freehold interests in the emirate's investment areas. Well-known areas include Saadiyat Island, Yas Island, Al Reem Island, Al Maryah Island, Al Raha Beach and Masdar City.",
+        "Outside those areas, foreign ownership is limited. Confirm a property's status before you sign anything."
+      ]
+    },
+    {
+      "heading": "Why hold property through an ADGM SPV?",
+      "paragraphs": [
+        "ADGM SPVs are designed to hold assets such as shares, intellectual property and real estate, and to keep them separate from everything else you own. For property, that brings four practical benefits:",
+        "• Ring-fencing: a claim against one property stays inside its SPV and does not reach your other assets.\n• Simpler exits: you can sell the company that owns a building, not just the building itself, which can suit portfolio or institutional buyers.\n• Succession: shares in an SPV are easier to pass on, or to hold through a foundation, than a set of individual title deeds.\n• Co-ownership: families and investor groups can set out their rights in a shareholders' agreement under English common law."
+      ]
+    },
+    {
+      "heading": "How is rental income taxed inside an ADGM SPV?",
+      "paragraphs": [
+        "This is where most structures go wrong. Under Ministerial Decision No. 229 of 2025, owning or exploiting immovable property is an excluded activity for Qualifying Free Zone Persons. The one exception is commercial property located in a free zone, where the transaction is with another Free Zone Person.",
+        "Where the property sits changes the answer. Al Reem Island and Al Maryah Island are part of ADGM, so property there is inside a free zone. Saadiyat Island, Yas Island, Al Raha Beach and Masdar City are outside ADGM.",
+        "• Commercial property in ADGM, let to free zone businesses: this can be qualifying income at 0%, if the SPV meets the substance, audit and other conditions.\n• Residential property in ADGM: rental income is taxed at 9% for a Qualifying Free Zone Person. It is kept out of the de minimis test, so it does not cost the SPV its free zone status on its other income.\n• Property outside a free zone: rental income is non-qualifying and counts towards the de minimis test. If non-qualifying revenue goes above 5% of total revenue or AED 5 million, whichever is lower, the SPV loses Qualifying Free Zone status for that year and the next four. For an SPV that only holds property, that usually means the standard corporate tax rules: 0% on taxable income up to AED 375,000 and 9% above it.\n• Smaller portfolios: an SPV that is not a Qualifying Free Zone Person and has revenue up to AED 3 million can elect Small Business Relief, for tax periods ending on or before 31 December 2029.",
+        "Remember the alternative, too. Under Cabinet Decision No. 49 of 2023, rental income that an individual earns from UAE property, without needing a business licence, is not subject to corporate tax. A company can add a tax bill and filing duties that personal ownership would not have."
+      ]
+    },
+    {
+      "heading": "What to check before you buy through an SPV",
+      "paragraphs": [
+        "1. The property's zone. It must be in an investment area that allows foreign corporate ownership.\n2. Financing. Banks will lend to an SPV, but expect them to ask for personal guarantees and a clear source of funds.\n3. Residence visas. If you want the property to support a Golden Visa, check how company ownership is treated before you buy.\n4. Transfer costs on exit. Ask how a sale of SPV shares will be treated compared with a direct sale of the property. Since 1 January 2025, property on Al Reem Island has been registered with the ADGM Registration Authority; elsewhere in Abu Dhabi, the emirate's own land registry applies.\n5. Ongoing compliance. The SPV needs a Corporate Service Provider, accounts, a corporate tax registration and annual filings."
+      ]
+    },
+    {
+      "heading": "When an SPV is the right call",
+      "paragraphs": [
+        "An ADGM SPV usually earns its cost when you hold several properties, own commercial property, co-invest with others or plan ahead for succession. For a single residential unit held for personal use or simple rental, holding it yourself is often cheaper and simpler.",
+        "Buying in Abu Dhabi after ADFW? Orpheus Financial can model the ownership and tax options, then set up and run the structure. Request a private briefing.",
+        "This article is for general information only and is not legal, tax or investment advice. Rules change, so please speak to a qualified adviser about your circumstances."
+      ],
+      "links": [
+        {
+          "text": "Request a private briefing",
+          "href": "/contact"
+        }
+      ],
+      "italicParagraphs": [
+        2
+      ]
+    },
+    {
+      "heading": "Sources",
+      "paragraphs": [
+        "• Al Tamimi: foreign ownership of land in Abu Dhabi\n• The National: Abu Dhabi's designated investment zones\n• UAE Ministry of Finance: Ministerial Decision No. 229 of 2025\n• UAE Ministry of Finance: Cabinet Decision No. 55 of 2023 on Qualifying Income\n• PwC: FTA Free Zone Persons guide, immovable property and de minimis\n• UAE Ministry of Finance: Cabinet Decision No. 49 of 2023 on natural persons\n• UAE Ministry of Finance: Small Business Relief extended to 2029\n• ADGM: jurisdiction across Al Maryah and Al Reem Islands\n• Al Tamimi: Al Reem real estate register moves to ADGM on 1 January 2025\n• Walkers via Legal 500: ADGM SPV uses and requirements (September 2026)\n• ADGM: ADFW 2026 new summits and partnerships"
+      ],
+      "links": [
+        {
+          "text": "Al Tamimi: foreign ownership of land in Abu Dhabi",
+          "href": "https://www.tamimi.com/law-update-articles/foreign-ownership-of-land-in-abu-dhabi-a-major-reform"
+        },
+        {
+          "text": "The National: Abu Dhabi's designated investment zones",
+          "href": "https://www.thenationalnews.com/business/property/where-foreign-investors-can-now-buy-freehold-property-in-abu-dhabi-1.851941"
+        },
+        {
+          "text": "UAE Ministry of Finance: Ministerial Decision No. 229 of 2025",
+          "href": "https://mof.gov.ae/wp-content/uploads/2025/09/EN-Ministerial-Decision-No.-229-of-2025-Regarding-Qualifying-Activities-and-Excluded-Activities.pdf"
+        },
+        {
+          "text": "UAE Ministry of Finance: Cabinet Decision No. 55 of 2023 on Qualifying Income",
+          "href": "https://mof.gov.ae/wp-content/uploads/2023/06/Cabinet-Decision-No.-55-of-2023-on-Qualifying-Income.pdf"
+        },
+        {
+          "text": "PwC: FTA Free Zone Persons guide, immovable property and de minimis",
+          "href": "https://www.pwc.com/m1/en/services/tax/middle-east-tax-news-alerts/2024/uae-ct-free-zone-persons-guide.html"
+        },
+        {
+          "text": "UAE Ministry of Finance: Cabinet Decision No. 49 of 2023 on natural persons",
+          "href": "https://mof.gov.ae/wp-content/uploads/2023/05/Cabinet-Decision-No.-49-of-2023.pdf?fm=pdf"
+        },
+        {
+          "text": "UAE Ministry of Finance: Small Business Relief extended to 2029",
+          "href": "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/"
+        },
+        {
+          "text": "ADGM: jurisdiction across Al Maryah and Al Reem Islands",
+          "href": "https://www.adgm.com/about/overview"
+        },
+        {
+          "text": "Al Tamimi: Al Reem real estate register moves to ADGM on 1 January 2025",
+          "href": "https://www.tamimi.com/news/reminder-to-mortgagee-banks-al-reem-real-estate-register-transition-to-the-adgm-on-1-january-2025"
+        },
+        {
+          "text": "Walkers via Legal 500: ADGM SPV uses and requirements (September 2026)",
+          "href": "https://www.legal500.com/intelligence/united-arab-emirates/corporate-commercial-law/how-the-removal-of-the-adgm-spvs-nexus-requirement-opens-new-market-opportunities"
+        },
+        {
+          "text": "ADGM: ADFW 2026 new summits and partnerships",
+          "href": "https://www.adgm.com/media/announcements/abu-dhabi-finance-week-2026-expands-global-reach-with-new-summits-and-strategic-partnerships"
+        }
+      ]
+    }
+  ],
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://orpheusfinancial.co/blog/abu-dhabi-property-adgm-spv#article",
+        "headline": "Holding Abu Dhabi property through an ADGM SPV: what works and what to watch",
+        "description": "Can a foreign-owned ADGM SPV own Abu Dhabi property? Ownership rules, how rental income is taxed, and when an SPV is worth it.",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://orpheusfinancial.co/blog/abu-dhabi-property-adgm-spv",
+        "author": {
+          "@type": "Person",
+          "name": "Rachit Yadav",
+          "jobTitle": "Founder and CEO",
+          "worksFor": {
+            "@id": "https://orpheusfinancial.co/#organization"
+          },
+          "sameAs": [
+            "https://ae.linkedin.com/in/rachit-yadav-96a3951b9"
+          ]
+        },
+        "publisher": {
+          "@id": "https://orpheusfinancial.co/#organization"
+        },
+        "image": "https://orpheusfinancial.co/images/blog/abu-dhabi-property-adgm-spv.jpg"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://orpheusfinancial.co/#organization",
+        "name": "Orpheus Financial",
+        "url": "https://orpheusfinancial.co/",
+        "logo": "https://orpheusfinancial.co/og-image.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://orpheusfinancial.co/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://orpheusfinancial.co/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Holding Abu Dhabi property through an ADGM SPV: what works and what to watch",
+            "item": "https://orpheusfinancial.co/blog/abu-dhabi-property-adgm-spv"
+          }
+        ]
+      }
+    ]
+  }
+},
 {
   "slug": "private-banking-for-founders-in-uae",
   "title": "Private banking for founders in the UAE: what it actually takes to qualify.",

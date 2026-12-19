@@ -55,6 +55,7 @@ echo "=== Building website ==="
 
 npm run build
 node scripts/generate-seo.mjs dist
+node scripts/generate-llms.mjs dist
 
 echo "=== Starting temporary preview ==="
 
@@ -103,7 +104,7 @@ urls = [
     if e.tag.endswith("loc") and e.text
 ]
 
-assert len(urls) == 43, f"Expected 43 URLs, got {len(urls)}"
+assert len(urls) == 46, f"Expected 46 URLs, got {len(urls)}"
 
 blog = (root / "blog.html").read_text()
 article = (

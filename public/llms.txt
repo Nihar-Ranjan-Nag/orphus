@@ -1,0 +1,70 @@
+# Orpheus Financial
+
+> Orpheus Financial provides financial advisory, corporate structuring, banking, treasury, private wealth and cross-border advisory insights.
+
+Official website: https://orpheusfinancial.co
+
+This file provides an index of publicly available company information, services and published articles.
+
+## Company
+
+- [Home](https://orpheusfinancial.co/)
+- [About](https://orpheusfinancial.co/about)
+- [Contact](https://orpheusfinancial.co/contact)
+- [Blog](https://orpheusfinancial.co/blog)
+
+## Services
+
+- [Services](https://orpheusfinancial.co/services)
+- [Treasury Liquidity](https://orpheusfinancial.co/services/capability/treasury-liquidity)
+- [Tax Trust Structuring](https://orpheusfinancial.co/services/capability/tax-trust-structuring)
+- [Corporate Finance](https://orpheusfinancial.co/services/capability/corporate-finance)
+- [Family Office](https://orpheusfinancial.co/services/capability/family-office)
+- [Banking Treasury](https://orpheusfinancial.co/services/banking-treasury)
+- [Alternative Private Markets](https://orpheusfinancial.co/services/capability/alternative-private-markets)
+- [Compliance Governance](https://orpheusfinancial.co/services/capability/compliance-governance)
+- [Corporate Business Advisory](https://orpheusfinancial.co/services/capability/corporate-business-advisory)
+- [Cross Border Structuring](https://orpheusfinancial.co/services/capability/cross-border-structuring)
+- [Estate Succession Planning](https://orpheusfinancial.co/services/capability/estate-succession-planning)
+- [Institutional Investment Solutions](https://orpheusfinancial.co/services/capability/institutional-investment-solutions)
+- [Investment Advisory](https://orpheusfinancial.co/services/capability/investment-advisory)
+- [Wealth Management](https://orpheusfinancial.co/services/capability/wealth-management)
+- [Compliance Risk](https://orpheusfinancial.co/services/compliance-risk)
+- [Corporate Finance Advisory](https://orpheusfinancial.co/services/corporate-finance-advisory)
+- [Entity Management](https://orpheusfinancial.co/services/entity-management)
+- [Private Credit Debt](https://orpheusfinancial.co/services/private-credit-debt)
+- [Private Wealth](https://orpheusfinancial.co/services/private-wealth)
+
+## Jurisdictions
+
+- [Uae](https://orpheusfinancial.co/jurisdictions/uae)
+- [Difc](https://orpheusfinancial.co/jurisdictions/difc)
+- [Adgm](https://orpheusfinancial.co/jurisdictions/adgm)
+- [Bvi](https://orpheusfinancial.co/jurisdictions/bvi)
+- [Seychelles](https://orpheusfinancial.co/jurisdictions/seychelles)
+
+## Insights and Articles
+
+- [Mena Startup Funding October 2026](https://orpheusfinancial.co/blog/mena-startup-funding-october-2026)
+- [Documents Required For Business Loan In Uae](https://orpheusfinancial.co/blog/documents-required-for-business-loan-in-uae)
+- [Bvi Vs Seychelles Which Offshore Jurisdiction Is Best](https://orpheusfinancial.co/blog/bvi-vs-seychelles-which-offshore-jurisdiction-is-best)
+- [Why Your Uae Business Bank Account Application Got Rejected](https://orpheusfinancial.co/blog/why-your-uae-business-bank-account-application-got-rejected)
+- [Why Dubai Companies Choose Vision Bank](https://orpheusfinancial.co/blog/why-dubai-companies-choose-vision-bank)
+- [Why Uae Banks Freeze Accounts And How To Avoid It](https://orpheusfinancial.co/blog/why-uae-banks-freeze-accounts-and-how-to-avoid-it)
+- [Open Business Account With Mashreq Bank Dubai](https://orpheusfinancial.co/blog/open-business-account-with-mashreq-bank-dubai)
+- [Private Debt Explained](https://orpheusfinancial.co/blog/private-debt-explained)
+- [What Is Offshore Banking And How Does It Work](https://orpheusfinancial.co/blog/what-is-offshore-banking-and-how-does-it-work)
+- [Best Financial Advisors In Dubai](https://orpheusfinancial.co/blog/best-financial-advisors-in-dubai)
+- [Offshore Business In Seychelles](https://orpheusfinancial.co/blog/offshore-business-in-seychelles)
+- [How To Start Your Business In Dubai For Under Aed 6000](https://orpheusfinancial.co/blog/how-to-start-your-business-in-dubai-for-under-aed-6000)
+- [How To Buy A Home In Dubai Or Abu Dhabi](https://orpheusfinancial.co/blog/how-to-buy-a-home-in-dubai-or-abu-dhabi)
+- [Private Banking For Founders In Uae](https://orpheusfinancial.co/blog/private-banking-for-founders-in-uae)
+- [Corporate Structuring And Governance](https://orpheusfinancial.co/blog/corporate-structuring-and-governance)
+- [Abu Dhabi Property Adgm Spv](https://orpheusfinancial.co/blog/abu-dhabi-property-adgm-spv)
+- [Adgm Spv Holding Company Or Fund Vehicle](https://orpheusfinancial.co/blog/adgm-spv-holding-company-or-fund-vehicle)
+- [Difc Vs Adgm 2026](https://orpheusfinancial.co/blog/difc-vs-adgm-2026)
+
+## Resources
+
+- [XML Sitemap](https://orpheusfinancial.co/sitemap.xml)
+- [Contact Orpheus Financial](https://orpheusfinancial.co/contact)

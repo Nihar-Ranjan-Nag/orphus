@@ -2986,8 +2986,6 @@ export default function HomePage() {
               >
                 Subscribe for regular Orpheus
                 commentary and important firm updates.
-                The signup is now an active interaction
-                rather than a decorative field.
               </p>
             </div>
 
